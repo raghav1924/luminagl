@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --border-hairline: #e4e4e7;
+  --ink-primary: #09090b;
+  --ink-muted: #71717a;
+  --accent-cobalt: #2563eb;
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-subtle: #18181b;
+  --border-hairline: #27272a;
+  --ink-primary: #fafafa;
+  --ink-muted: #a1a1aa;
+  --accent-cobalt: #3b82f6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Architectural Planes-style hairline grid utility */
+.planes-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(228, 228, 231, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(228, 228, 231, 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .planes-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(39, 39, 42, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 39, 42, 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom precision range slider */
+input[type="range"].lumina-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e4e4e7;
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type="range"].lumina-slider {
+  background: #27272a;
+}
+
+input[type="range"].lumina-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.dark input[type="range"].lumina-slider::-webkit-slider-thumb {
+  background: #3b82f6;
+  border: 2px solid #09090b;
+}
+
+input[type="range"].lumina-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].lumina-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
