@@ -408,8 +408,8 @@ export default function LuminaGLStudioPage() {
             <div
               className={`pointer-events-none absolute inset-0 ${
                 lightMode
-                  ? "bg-gradient-to-b from-white/55 via-white/30 to-white/80"
-                  : "bg-gradient-to-b from-[#09090B]/45 via-[#09090B]/25 to-[#09090B]/80"
+                  ? "bg-gradient-to-b from-white/15 via-transparent to-white/45"
+                  : "bg-gradient-to-b from-[#09090B]/20 via-transparent to-[#09090B]/55"
               }`}
             />
 
@@ -444,16 +444,21 @@ export default function LuminaGLStudioPage() {
                 </button>
               </div>
 
-              {/* Center Emblem + Title */}
+              {/* Center Sculpted Chrome Emblem + Title */}
               <div className="my-8 flex flex-col items-center text-center">
-                {/* Live Icon Emblem Preview */}
-                <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#E4E4E7] bg-white/85 shadow-sm backdrop-blur-md dark:border-[#27272A] dark:bg-[#111114]/85">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-10 w-10 text-[#09090B] dark:text-[#FAFAFA]"
-                    fill="currentColor"
-                  >
-                    <path d={activeIconPath} />
+                {/* Floating 3D Liquid-Chrome Icon Emblem */}
+                <div className="mb-5 flex h-20 w-20 items-center justify-center drop-shadow-[0_14px_24px_rgba(9,9,11,0.24)]">
+                  <svg viewBox="0 0 24 24" className="h-16 w-16" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="chromeEmblem" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#09090b" />
+                        <stop offset="35%" stopColor="#d4d4d8" />
+                        <stop offset="55%" stopColor="#18181b" />
+                        <stop offset="80%" stopColor="#71717a" />
+                        <stop offset="100%" stopColor="#09090b" />
+                      </linearGradient>
+                    </defs>
+                    <path d={activeIconPath} fill="url(#chromeEmblem)" />
                   </svg>
                 </div>
 
